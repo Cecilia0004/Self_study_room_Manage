@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自习室预约系统-注册</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/register.css">
+
+</head>
+<body>
+<div class="register-box">
+  <h2>自习室预约系统-注册</h2>
+
+  <!-- 角色选择（1-学生 2-管理员） -->
+  <div class="role-select">
+    <div class="role-item active" id="studentRole">学生</div>
+    <div class="role-item" id="adminRole">管理员</div>
+  </div>
+
+  <!-- 输入框（对应sys_user表字段） -->
+  <div class="input-item" id="userNoWrapper">
+    <input type="text" id="userNoInput" placeholder="请输入用户编号（学号/工号）">
+  </div>
+  <div class="input-item" id="usernameWrapper">
+    <input type="text" id="usernameInput" placeholder="请输入用户名">
+  </div>
+  <div class="input-item" id="passwordWrapper">
+    <input type="password" id="passwordInput" placeholder="请输入密码（至少6位）">
+  </div>
+  <div class="input-item" id="confirmPwdWrapper">
+    <input type="password" id="confirmPwdInput" placeholder="请确认密码">
+  </div>
+  <div class="input-item" id="phoneWrapper">
+    <input type="text" id="phoneInput" placeholder="请输入联系电话（选填）">
+  </div>
+  <div class="input-item" id="emailWrapper">
+    <input type="email" id="emailInput" placeholder="请输入电子邮箱（选填）">
+  </div>
+
+  <button class="register-btn" onclick="register()">注册</button>
+  <div id="msg"></div>
+  <div class="register-footer">
+    已有账号？<a href="/page/login">立即登录</a>
+  </div>
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/register.js"></script>
+
+</body>
+</html>

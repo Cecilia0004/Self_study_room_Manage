@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自习室预约系统-登录</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+<div class="login-box">
+    <h2>自习室预约系统</h2>
+
+    <!-- 登录类型选择 -->
+    <div class="login-type">
+        <div class="type-item active" id="userType">用户登录</div>
+        <div class="type-item" id="adminType">管理员登录</div>
+    </div>
+
+    <!-- 修复：输入框容器ID和输入框ID分离，避免冲突 -->
+    <div class="input-item" id="userNoWrapper">
+        <input type="text" id="userNoInput" placeholder="请输入账号（admin）">
+    </div>
+    <div class="input-item" id="passwordWrapper">
+        <input type="password" id="passwordInput" placeholder="请输入密码（123456）">
+    </div>
+
+    <button onclick="login()">登录</button>
+    <div id="msg"></div>
+    <div class="login-footer">
+        温馨提示：请使用正确账号密码登录<br>
+        还没有账号？<a href="/page/register" style="color:#9c27b0; text-decoration:none; font-weight:500;">立即注册</a>
+    </div>
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

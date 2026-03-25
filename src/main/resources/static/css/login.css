@@ -1,0 +1,192 @@
+
+    /* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+/* 页面背景渐变（马卡龙紫+浅粉） */
+body {
+    background: linear-gradient(120deg, #f3e5f5, #e8f4f8);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 登录盒子主体（马卡龙淡紫底色+柔和阴影） */
+.login-box {
+    width: 420px;
+    padding: 40px 30px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(156, 39, 176, 0.1);
+    border: 1px solid #f0e6f5;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 顶部装饰条（马卡龙紫渐变） */
+.login-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #ba68c8, #81c784);
+}
+
+/* 标题样式 */
+.login-box h2 {
+    color: #7b1fa2; /* 深一点的马卡龙紫 */
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.login-box h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #ce93d8, #ffccbc);
+    margin: 10px auto 0;
+    border-radius: 3px;
+}
+
+/* 新增：登录类型选择容器 */
+.login-type {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.login-type .type-item {
+    padding: 8px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    color: #424242;
+    border: 2px solid #f3e5f5;
+}
+
+.login-type .type-item.active {
+    background-color: #f3e5f5;
+    color: #9c27b0;
+    font-weight: 500;
+    border-color: #ba68c8;
+}
+
+/* 输入项容器 */
+.input-item {
+    margin: 20px 0;
+    position: relative;
+}
+
+/* 输入框样式（马卡龙风格） */
+.input-item input {
+    width: 100%;
+    padding: 14px 16px 14px 45px;
+    font-size: 16px;
+    border: 2px solid #f3e5f5;
+    border-radius: 12px;
+    background-color: #faf6fc;
+    color: #424242;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* 输入框聚焦样式 */
+.input-item input:focus {
+    border-color: #ba68c8;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(186, 104, 200, 0.1);
+}
+
+/* 输入框占位符样式 */
+.input-item input::placeholder {
+    color: #b39ddb;
+}
+
+/* 输入框图标（通过ID精准绑定） */
+/* 账号框图标（用户图标） */
+#userNoWrapper::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ba68c8'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E");
+}
+
+/* 密码框图标（锁图标） */
+#passwordWrapper::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ba68c8'%3E%3Cpath d='M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z'/%3E%3C/svg%3E");
+}
+
+/* 登录按钮（马卡龙紫渐变） */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #ba68c8, #9c27b0);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+/* 按钮hover效果 */
+button:hover {
+    background: linear-gradient(90deg, #9c27b0, #7b1fa2);
+    box-shadow: 0 4px 12px rgba(156, 39, 176, 0.2);
+    transform: translateY(-2px);
+}
+
+/* 按钮点击效果 */
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(156, 39, 176, 0.2);
+}
+
+/* 提示信息样式 */
+#msg {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 15px;
+    height: 20px;
+    line-height: 20px;
+    transition: all 0.3s ease;
+}
+
+/* 底部小字（马卡龙浅紫） */
+.login-footer {
+    margin-top: 25px;
+    text-align: center;
+    color: #9575cd;
+    font-size: 14px;
+}

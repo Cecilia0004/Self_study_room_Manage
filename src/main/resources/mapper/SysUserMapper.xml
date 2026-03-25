@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo15test11.mapper.SysUserMapper">
+
+    <!-- 根据账号+角色查用户 -->
+    <select id="selectByUserNoAndRole" resultType="com.example.demo15test11.entity.SysUser">
+        SELECT id, user_no, username, password, role, phone, email, status, create_time, update_time
+        FROM sys_user
+        WHERE user_no = #{userNo} AND role = #{role} AND status = 1-- 只查“正常”的用户
+    </select>
+
+</mapper>

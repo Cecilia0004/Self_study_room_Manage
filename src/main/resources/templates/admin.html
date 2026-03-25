@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自习室预约系统-管理后台</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <!-- Excel 导出库 -->
+<!--  &lt;!&ndash; 放在 </head> 之前即可 &ndash;&gt;-->
+<!--  <script src="https://cdn.bootcdn.net/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>-->
+<!--  <script src="https://cdn.bootcdn.net/ajax/libs/dayjs/1.11.7/dayjs.min.js"></script>-->
+</head>
+<body>
+<!-- 顶部导航 -->
+<div class="header">
+  <h1>自习室预约系统 - 管理后台</h1>
+  <div class="user-info">欢迎您：系统管理员</div>
+</div>
+
+<!-- 主体内容 -->
+<div class="main-container">
+  <!-- 左侧菜单 -->
+  <div class="side-menu">
+    <div class="menu-item active" data-target="data-overview">数据概览</div>
+    <div class="menu-item" data-target="user-manage">用户管理</div>
+    <div class="menu-item" data-target="room-manage">自习室管理</div>
+    <div class="menu-item" data-target="reserve-audit">预约审核</div>
+    <div class="menu-item" data-target="logout">退出登录</div>
+  </div>
+
+  <!-- 右侧内容 -->
+  <div class="content">
+    <!-- 1. 数据概览（原有内容） -->
+    <div class="content-section active" id="data-overview">
+      <div class="title">系统数据概览</div>
+      <div class="stats-card">
+      <!-- 数据卡片 -->
+      <div class="stats-item"><h3>总用户数</h3><p id="totalUsers">-</p></div>
+      <div class="stats-item"><h3>今日预约数</h3><p id="todayReserves">-</p></div>
+      <div class="stats-item"><h3>自习室总数</h3><p id="totalRooms">-</p></div>
+      <div class="stats-item"><h3>剩余座位数</h3><p id="remainSeats">-</p></div>
+      </div>
+      <!-- 最新预约列表 -->
+      <div class="title">最新预约记录</div>
+      <table>
+        <thead>
+        <tr>
+          <th>预约ID</th>
+          <th>用户名</th>
+          <th>自习室</th>
+          <th>座位号</th>
+          <th>预约日期</th>
+          <th>预约时段</th>
+          <th>审核状态</th>
+          <th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="todayReserveList">
+        <tr class="loading">
+          <td colspan="5" style="text-align:center;color:#9575cd;padding:20px;">加载中...</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2. 用户管理（新增内容） -->
+    <div class="content-section" id="user-manage">
+      <div class="title">用户管理</div>
+
+      <div class="btn-group">
+        <button class="operate-btn" onclick="openAddUserModal()">新增用户</button>
+<!--        <button class="operate-btn">批量导入</button>-->
+<!--        <button class="operate-btn">导出用户列表</button>-->
+      </div>
+
+      <!-- 真正可用的搜索区 -->
+      <div class="search-box">
+        <input id="userKw" type="text" placeholder="用户名/学号/工号">
+        <!-- 全部角色 -->
+        <select id="userRoleFilter" class="macaron-select">
+          <option value="">全部角色</option>
+          <option value="1">学生</option>
+          <option value="2">管理员</option>
+        </select>
+
+        <!-- 全部状态 -->
+        <select id="userStatusFilter" class="macaron-select">
+          <option value="">全部状态</option>
+          <option value="1">正常</option>
+          <option value="0">禁用</option>
+        </select>
+        <button onclick="searchUser()">搜索</button>
+      </div>
+
+      <table>
+        <thead>
+        <tr>
+          <th>用户ID</th><th>用户编号</th><th>用户名</th>
+          <th>角色</th><th>联系电话</th><th>状态</th><th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="userTableBody">
+        <!-- 真实数据由 JS 填充 -->
+        </tbody>
+      </table>
+
+    </div>
+
+    <!-- 3. 自习室管理 -->
+    <div class="content-section" id="room-manage">
+      <div class="title">自习室管理</div>
+      <!-- 修复后的搜索功能（支持名称/位置搜索 + 状态筛选） -->
+      <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+        <!-- 搜索框：ID改为roomKw（和JS对应） -->
+        <input type="text" id="roomKw" placeholder="输入名称/位置搜索"
+               style="padding: 8px; border: 1px solid #f0e6f5; border-radius: 8px; flex: 1;">
+        <!-- 状态筛选下拉框 -->
+        <select id="roomStatusFilter" style="padding: 8px; border: 1px solid #f0e6f5; border-radius: 8px;">
+          <option value="">全部状态</option>
+          <option value="1">开放</option>
+          <option value="0">维护中</option>
+        </select>
+        <!-- 搜索按钮：绑定searchRoom函数 -->
+        <button onclick="searchRoom()"
+                style="padding: 8px 15px; background: #9c27b0; color: white; border: none; border-radius: 8px; cursor: pointer;">
+          搜索
+        </button>
+        <button onclick="showAddRoomModal()"
+                style="padding: 8px 15px; background: #ba68c8; color: white; border: none; border-radius: 8px; cursor: pointer;">
+          新增自习室
+        </button>
+      </div>
+
+
+
+
+      <table>
+        <thead>
+        <tr>
+          <th>ID</th><th>名称</th><th>位置</th><th>座位数</th><th>开放时间</th><th>状态</th><th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="roomTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- 新增自习室弹窗（加默认隐藏） -->
+    <div class="reserve-modal" id="addRoomModal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>新增自习室</h2>
+          <button class="close-modal" onclick="hideAddRoomModal()">×</button>
+        </div>
+        <div class="reserve-form">
+          <!-- 修正后 ID（和 JS 里 addRoom 函数的取值 ID 一致） -->
+          <div class="form-group">
+            <label>自习室名称</label>
+            <input type="text" id="addRoomName" placeholder="例如：一号自习室">
+          </div>
+          <div class="form-group">
+            <label>位置</label>
+            <input type="text" id="addLocation" placeholder="例如：教学楼A栋301">
+          </div>
+          <div class="form-group">
+            <label>座位数</label>
+            <input type="number" id="addTotalSeats" min="1" placeholder="输入座位数量">
+          </div>
+          <!-- 补充开放/关闭时间、状态、备注的输入框（和 JS 里的字段对应） -->
+          <div class="form-group">
+            <label>开放时间</label>
+            <input type="time" id="addOpenTime">
+          </div>
+          <div class="form-group">
+            <label>关闭时间</label>
+            <input type="time" id="addCloseTime">
+          </div>
+          <div class="form-group">
+            <label>状态</label>
+            <select id="addStatus">
+              <option value="1">开放</option>
+              <option value="0">维护中</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>备注</label>
+            <textarea id="addRemark" placeholder="如：静音区、考研专区等"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="modal-btn cancel-btn" onclick="hideAddRoomModal()">取消</button>
+          <button class="modal-btn confirm-btn" onclick="addRoom()">确认新增</button>
+        </div>
+      </div>
+    </div>
+
+<!--    &lt;!&ndash; 新增自习室弹窗 &ndash;&gt;-->
+<!--    <div class="edit-room-modal" id="addRoomModal" style="display:none;">-->
+<!--      <div class="edit-room-box">-->
+<!--        <div class="edit-header">-->
+<!--          <h2>新增自习室</h2>-->
+<!--          <button class="close-modal" onclick="closeAddRoomModal()">×</button>-->
+<!--        </div>-->
+<!--        <div class="edit-row"><div class="edit-label">名称</div>-->
+<!--          <input id="addRoomName" class="edit-input" maxlength="50"></div>-->
+<!--        <div class="edit-row"><div class="edit-label">位置</div>-->
+<!--          <input id="addLocation" class="edit-input" maxlength="100"></div>-->
+<!--        <div class="edit-row"><div class="edit-label">总座位数</div>-->
+<!--          <input id="addTotalSeats" type="number" min="1" class="edit-input"></div>-->
+<!--        <div class="edit-row"><div class="edit-label">开放时间</div>-->
+<!--          <input id="addOpenTime" type="time" class="edit-input"></div>-->
+<!--        <div class="edit-row"><div class="edit-label">关闭时间</div>-->
+<!--          <input id="addCloseTime" type="time" class="edit-input"></div>-->
+<!--        <div class="edit-row"><div class="edit-label">状态</div>-->
+<!--          <select id="addStatus" class="edit-select">-->
+<!--            <option value="1">开放</option>-->
+<!--            <option value="0">维护中</option>-->
+<!--          </select></div>-->
+<!--        <div class="edit-row"><div class="edit-label">备注</div>-->
+<!--          <textarea id="addRemark" class="edit-textarea" placeholder="如：静音区、考研专区等"></textarea></div>-->
+<!--        <div class="edit-footer">-->
+<!--          <button class="btn-save" onclick="saveNewRoom()">保存</button>-->
+<!--          <button class="btn-cancel" onclick="closeAddRoomModal()">取消</button>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+
+    <!-- 4. 预约审核（新增内容） -->
+    <div class="content-section" id="reserve-audit">
+      <div class="title">预约审核</div>
+
+
+
+      <!-- 搜索 + 批量操作 -->
+      <div class="search-box">
+        <input id="auditKw" type="text" placeholder="用户名 / 自习室 / 预约ID">
+        <select id="auditStatusFilter">
+          <option value="">全部状态</option>
+          <option value="1">待审核</option>
+          <option value="2">已通过</option>
+          <option value="3">已驳回</option>
+          <option value="4">已取消</option>
+        </select>
+        <button onclick="searchAudit()">搜索</button>
+
+        <div class="btn-group" style="margin-left:auto;">
+          <button class="operate-btn" onclick="batchPass()">批量通过</button>
+          <button class="operate-btn" onclick="batchReject()">批量驳回</button>
+          <button class="operate-btn" onclick="exportAuditExcel()">导出审核记录</button>
+        </div>
+      </div>
+
+      <!-- 表头（加全选） -->
+      <table>
+        <thead>
+        <tr>
+          <th><input type="checkbox" id="checkAll" onclick="toggleAll(this)"></th>
+          <th>预约ID</th><th>用户名</th><th>自习室</th><th>座位号</th>
+          <th>预约日期</th><th>预约时段</th><th>审核状态</th><th>操作</th>
+        </tr>
+        </thead>
+        <tbody id="auditList"></tbody>
+      </table>
+
+      <!-- 审核驳回表单（默认隐藏） -->
+      <div class="manage-form" style="display: none; margin-top: 30px; border-top: 2px solid #f3e5f5; padding-top: 20px;">
+        <div class="title">驳回预约</div>
+        <div class="form-item">
+          <label for="reject-reason">驳回原因</label>
+          <textarea id="reject-reason" placeholder="请输入驳回原因（如：黑名单用户、座位已被占用等）"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="form-btn save-btn">确认驳回</button>
+          <button class="form-btn cancel-btn">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 退出登录（新增内容） -->
+    <div class="content-section" id="logout">
+      <div class="title">退出登录</div>
+      <div class="logout-section">
+        <p>您确定要退出管理员后台吗？</p>
+        <p style="color: #9575cd; font-size: 14px;">退出后将清空管理员登录状态，需要重新登录才能访问管理后台。</p>
+        <button class="logout-btn" onclick="window.location.href='/login.html'">确认退出</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--最新预约记录弹窗-->
+<div class="audit-modal" id="auditModal">
+  <div class="audit-box">
+    <div class="audit-header">
+      <h2>预约审核</h2>
+      <button class="close-modal" onclick="closeAudit()">×</button>
+    </div>
+    <div class="audit-row">
+      <div class="audit-label">预约ID</div>
+      <div class="audit-value" id="aId"></div>
+    </div>
+    <div class="audit-row">
+      <div class="audit-label">用户编号</div>
+      <div class="audit-value" id="aUserNo"></div>
+    </div>
+    <div class="audit-row">
+      <div class="audit-label">用户名</div>
+      <div class="audit-value" id="aUsername"></div>
+    </div>
+    <div class="audit-row">
+      <div class="audit-label">自习室</div>
+      <div class="audit-value" id="aRoom"></div>
+    </div>
+    <div class="audit-row">
+      <div class="audit-label">座位号</div>
+      <div class="audit-value" id="aSeat"></div>
+    </div>
+    <div class="audit-row">
+      <div class="audit-label">预约时段</div>
+      <div class="audit-value" id="aTime"></div>
+    </div>
+    <div class="audit-row">
+      <div class="audit-label">审核状态</div>
+      <div class="audit-value" id="aStatus"></div>
+    </div>
+    <div class="audit-footer">
+      <button class="btn-pass"  onclick="auditPass()">通过预约</button>
+      <button class="btn-reject" onclick="auditReject()">驳回预约</button>
+    </div>
+  </div>
+</div>
+
+<!--用户编辑弹窗-->
+<!-- 编辑用户弹窗 -->
+<div class="edit-user-modal" id="editUserModal">
+  <div class="edit-user-box">
+    <div class="edit-header">
+      <h2>编辑用户</h2>
+      <button class="close-modal" onclick="closeEditUser()">×</button>
+    </div>
+
+    <div class="edit-row">
+      <div class="edit-label">用户ID</div>
+      <div class="edit-value" id="euId"></div>
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">用户编号</div>
+      <div class="edit-value" id="euUserNo"></div>
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">用户名</div>
+      <div class="edit-value" id="euUsername"></div>
+    </div>
+
+    <div class="edit-row">
+      <div class="edit-label">角色</div>
+      <select id="euRole" class="edit-select">
+        <option value="1">学生</option>
+        <option value="2">管理员</option>
+      </select>
+    </div>
+
+    <div class="edit-row">
+      <div class="edit-label">联系电话</div>
+      <input id="euPhone" class="edit-input" placeholder="手机号">
+    </div>
+
+    <div class="edit-row">
+      <div class="edit-label">邮箱</div>
+      <input id="euEmail" class="edit-input" placeholder="邮箱">
+    </div>
+
+    <div class="edit-row">
+      <div class="edit-label">状态</div>
+      <select id="euStatus" class="edit-select">
+        <option value="1">正常</option>
+        <option value="0">禁用</option>
+      </select>
+    </div>
+
+    <div class="edit-row">
+      <button class="btn-reset" onclick="resetPassword()">一键重置密码为 123456</button>
+    </div>
+
+    <div class="edit-footer">
+      <button class="btn-save" onclick="saveUser()">保存</button>
+      <button class="btn-cancel" onclick="closeEditUser()">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 编辑自习室弹窗 -->
+<div class="edit-room-modal" id="editRoomModal">
+  <div class="edit-room-box">
+    <div class="edit-header">
+      <h2>编辑自习室</h2>
+      <button class="close-modal" onclick="closeEditRoom()">×</button>
+    </div>
+
+    <div class="edit-row">
+      <div class="edit-label">自习室ID</div>
+      <div class="edit-value" id="erId"></div>
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">名称</div>
+      <input id="erName" class="edit-input" maxlength="50">
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">位置</div>
+      <input id="erLocation" class="edit-input" maxlength="100">
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">总座位数</div>
+      <input id="erTotalSeats" type="number" min="1" class="edit-input">
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">开放时间</div>
+      <input id="erOpenTime" type="time" class="edit-input">
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">关闭时间</div>
+      <input id="erCloseTime" type="time" class="edit-input">
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">状态</div>
+      <select id="erStatus" class="edit-select">
+        <option value="1">开放</option>
+        <option value="0">关闭（维护中）</option>
+      </select>
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">备注</div>
+      <textarea id="erRemark" class="edit-textarea" placeholder="如：禁止饮食、考研专区等"></textarea>
+    </div>
+
+    <div class="edit-footer">
+      <button class="btn-save" onclick="saveRoom()">保存</button>
+      <button class="btn-cancel" onclick="closeEditRoom()">取消</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- 预约记录详情弹窗（同色系） -->
+<div class="audit-modal" id="detailModal">
+  <div class="audit-box">
+    <div class="audit-header">
+      <h2>预约详情</h2>
+      <button class="close-modal" onclick="closeDetail()">×</button>
+    </div>
+    <div class="audit-row"><div class="audit-label">预约ID</div><div class="audit-value" id="dId"></div></div>
+    <div class="audit-row"><div class="audit-label">用户编号</div><div class="audit-value" id="dUserNo"></div></div>
+    <div class="audit-row"><div class="audit-label">用户名</div><div class="audit-value" id="dUsername"></div></div>
+    <div class="audit-row"><div class="audit-label">自习室</div><div class="audit-value" id="dRoom"></div></div>
+    <div class="audit-row"><div class="audit-label">座位号</div><div class="audit-value" id="dSeat"></div></div>
+    <div class="audit-row"><div class="audit-label">预约时段</div><div class="audit-value" id="dTime"></div></div>
+    <div class="audit-row"><div class="audit-label">审核状态</div><div class="audit-value" id="dStatus"></div></div>
+  </div>
+</div>
+<!-- ===== 新增用户弹窗（完整） ===== -->
+<div class="edit-user-modal" id="addUserModal" style="display:none;">
+  <div class="edit-user-box">
+    <div class="edit-header">
+      <h2>新增用户</h2>
+      <button class="close-modal" onclick="closeAddUserModal()">×</button>
+    </div>
+
+    <div class="edit-row">
+      <div class="edit-label">用户编号</div>
+      <input id="addUserNo" class="edit-input" placeholder="学号/工号">
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">用户名</div>
+      <input id="addUsername" class="edit-input" placeholder="姓名">
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">角色</div>
+      <select id="addRole" class="edit-select">
+        <option value="1">学生</option>
+        <option value="2">管理员</option>
+      </select>
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">联系电话</div>
+      <input id="addPhone" class="edit-input" placeholder="手机号">
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">邮箱</div>
+      <input id="addEmail" class="edit-input" placeholder="邮箱">
+    </div>
+    <div class="edit-row">
+      <div class="edit-label">初始密码</div>
+      <input id="addPwd" class="edit-input" value="123456" readonly>
+    </div>
+
+    <div class="edit-footer">
+      <button class="btn-save" onclick="saveNewUser()">保存</button>
+      <button class="btn-cancel" onclick="closeAddUserModal()">取消</button>
+    </div>
+  </div>
+</div>
+<!-- ===== 新增用户弹窗结束 ===== -->
+
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+
+</body>
+</html>

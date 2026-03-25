@@ -1,0 +1,652 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+body {
+    background: linear-gradient(120deg, #f3e5f5, #e8f4f8);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* 顶部导航栏 */
+.header {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 30px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(156, 39, 176, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border: 1px solid #f0e6f5;
+}
+
+.header h1 {
+    color: #7b1fa2;
+    font-size: 20px;
+}
+
+.header .user-info {
+    color: #9575cd;
+    font-size: 14px;
+}
+
+/* 主体容器 */
+.main-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+}
+
+/* 左侧菜单 */
+.side-menu {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(156, 39, 176, 0.1);
+    border: 1px solid #f0e6f5;
+    padding: 20px;
+}
+
+.side-menu .menu-item {
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: #424242;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: all 0.3s ease;
+}
+
+.side-menu .menu-item.active {
+    background-color: #f3e5f5;
+    color: #9c27b0;
+    font-weight: 500;
+}
+
+.side-menu .menu-item:hover {
+    background-color: #faf6fc;
+}
+
+/* 右侧内容区 */
+.content {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(156, 39, 176, 0.1);
+    border: 1px solid #f0e6f5;
+    padding: 30px;
+}
+
+.content .title {
+    color: #7b1fa2;
+    font-size: 18px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f3e5f5;
+}
+
+/* 数据概览卡片 */
+.stats-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stats-item {
+    border: 1px solid #f0e6f5;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stats-item h3 {
+    color: #9575cd;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.stats-item p {
+    color: #9c27b0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* 简单表格 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #f0e6f5;
+}
+
+table th {
+    color: #7b1fa2;
+    font-weight: 500;
+}
+
+table td {
+    color: #424242;
+    font-size: 14px;
+}
+
+table tr:hover {
+    background-color: #faf6fc;
+}
+
+table button {
+    padding: 5px 10px;
+    background: #ba68c8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+table button:last-child {
+    background: #e57373;
+}
+
+/* 新增样式 - 菜单内容切换 */
+.content-section {
+    display: none;
+}
+.content-section.active {
+    display: block;
+}
+
+/* 新增样式 - 状态标签 */
+.status-tag {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: white;
+}
+.status-tag.normal {
+    background-color: #81c784;
+}
+.status-tag.disabled {
+    background-color: #9575cd;
+}
+.status-tag.banned {
+    background-color: #e57373;
+}
+.status-tag.open {
+    background-color: #81c784;
+}
+.status-tag.close {
+    background-color: #e57373;
+}
+.status-tag.pending {
+    background-color: #ffb74d;
+}
+.status-tag.passed {
+    background-color: #81c784;
+}
+.status-tag.rejected {
+    background-color: #e57373;
+}
+
+/* 新增样式 - 操作按钮组 */
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.operate-btn {
+    padding: 8px 15px;
+    background: linear-gradient(90deg, #ba68c8, #9c27b0);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.operate-btn:hover {
+    background: linear-gradient(90deg, #9c27b0, #7b1fa2);
+}
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+.search-box input {
+    padding: 8px 15px;
+    border: 2px solid #f3e5f5;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #424242;
+    width: 250px;
+}
+.search-box input:focus {
+    outline: none;
+    border-color: #ba68c8;
+}
+.search-box button {
+    padding: 8px 15px;
+    background: #ba68c8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* 新增样式 - 表单样式 */
+.manage-form {
+    max-width: 800px;
+    margin-top: 20px;
+}
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.form-item {
+    margin-bottom: 20px;
+}
+.form-item label {
+    display: block;
+    margin-bottom: 8px;
+    color: #7b1fa2;
+    font-size: 14px;
+    font-weight: 500;
+}
+.form-item input, .form-item select, .form-item textarea {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #f3e5f5;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #424242;
+    background-color: #faf6fc;
+}
+.form-item input:focus, .form-item select:focus, .form-item textarea:focus {
+    outline: none;
+    border-color: #ba68c8;
+    background-color: #ffffff;
+}
+.form-item textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+.form-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+}
+.save-btn {
+    background: linear-gradient(90deg, #ba68c8, #9c27b0);
+    color: white;
+}
+.save-btn:hover {
+    background: linear-gradient(90deg, #9c27b0, #7b1fa2);
+}
+.cancel-btn {
+    background-color: #f3e5f5;
+    color: #7b1fa2;
+}
+.cancel-btn:hover {
+    background-color: #e8d5e8;
+}
+
+/* 退出登录样式 */
+.logout-section {
+    padding: 20px;
+    text-align: center;
+}
+.logout-section p {
+    color: #424242;
+    font-size: 16px;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+.logout-btn {
+    padding: 10px 30px;
+    background: #e57373;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.logout-btn:hover {
+    background: #d32f2f;
+}
+
+.audit-modal{
+    position:fixed; inset:0; background:rgba(123,31,162,.3); z-index:9999;
+    display:flex; align-items:center; justify-content:center; display:none;
+}
+.audit-box{
+    width:480px; background:#fff; border-radius:15px; padding:25px;
+    box-shadow:0 8px 24px rgba(156,39,176,.2); border:2px solid #f0e6f5;
+}
+.audit-header{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:15px; padding-bottom:10px; border-bottom:1px solid #f0e6f5;
+}
+.audit-header h2{color:#7b1fa2; font-size:18px;}
+.audit-row{display:flex; margin:8px 0;}
+.audit-label{width:100px; color:#7b1fa2; font-weight:500;}
+.audit-value{flex:1; color:#424242;}
+.audit-footer{display:flex; justify-content:flex-end; gap:12px; margin-top:20px;}
+.btn-pass,.btn-reject{
+    padding:8px 18px; border:none; border-radius:8px; cursor:pointer;
+    font-size:14px; transition:.3s;
+}
+.btn-pass{ background:#81c784; color:#fff;}
+.btn-reject{background:#e57373; color:#fff;}
+.btn-pass:hover{opacity:.9;}
+.btn-reject:hover{opacity:.9;}
+
+.btn-edit{
+    padding:5px 10px; border:none; border-radius:6px; cursor:pointer;
+    font-size:12px; margin-right:5px;
+    background:#ba68c8; color:#fff;
+}
+.btn-delete{
+    padding:5px 10px; border:none; border-radius:6px; cursor:pointer;
+    font-size:12px;
+    background:#e57373; color:#fff;
+}
+
+.close-modal {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #f3e5f5;
+    color: #7b1fa2;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 24px;
+    text-align: center;
+    transition: .3s;
+}
+.close-modal:hover {
+    background: #e8d5e8;
+}
+
+.edit-user-modal{ position:fixed; inset:0; background:rgba(123,31,162,.3); z-index:9999; display:none; align-items:center; justify-content:center; }
+.edit-user-box{ width:520px; background:#fff; border-radius:15px; padding:25px; box-shadow:0 8px 24px rgba(156,39,176,.2); border:2px solid #f0e6f5; }
+.edit-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; padding-bottom:10px; border-bottom:1px solid #f0e6f5; }
+.edit-header h2{ color:#7b1fa2; font-size:18px; }
+.edit-row{ display:flex; align-items:center; margin:10px 0; }
+.edit-label{ width:100px; color:#7b1fa2; font-weight:500; }
+.edit-value{ flex:1; color:#424242; background:#faf6fc; padding:8px 12px; border-radius:8px; border:1px solid #f0e6f5; }
+.edit-input, .edit-select{ flex:1; padding:8px 12px; border:1px solid #f0e6f5; border-radius:8px; background:#faf6fc; color:#424242; }
+.edit-input:focus, .edit-select:focus{ outline:none; border-color:#ba68c8; background:#ffffff; }
+.btn-reset{ padding:6px 14px; background:#ba68c8; color:#fff; border:none; border-radius:6px; cursor:pointer; }
+.btn-save, .btn-cancel{ padding:8px 18px; border:none; border-radius:8px; cursor:pointer; margin-left:10px; }
+.btn-save{ background:linear-gradient(90deg, #ba68c8, #9c27b0); color:#fff; }
+.btn-cancel{ background:#f3e5f5; color:#7b1fa2; }
+.close-modal{ width:24px; height:24px; border-radius:50%; background:#f3e5f5; color:#7b1fa2; border:none; cursor:pointer; font-size:16px; }
+
+.edit-room-modal{ position:fixed; inset:0; background:rgba(123,31,162,.3); z-index:9999; display:none; align-items:center; justify-content:center; }
+.edit-room-box{ width:560px; background:#fff; border-radius:15px; padding:25px; box-shadow:0 8px 24px rgba(156,39,176,.2); border:2px solid #f0e6f5; }
+.edit-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; padding-bottom:10px; border-bottom:1px solid #f0e6f5; }
+.edit-header h2{ color:#7b1fa2; font-size:18px; }
+.edit-row{ display:flex; align-items:center; margin:10px 0; }
+.edit-label{ width:110px; color:#7b1fa2; font-weight:500; }
+.edit-input, .edit-select, .edit-textarea{ flex:1; padding:8px 12px; border:1px solid #f0e6f5; border-radius:8px; background:#faf6fc; color:#424242; }
+.edit-input:focus, .edit-select:focus, .edit-textarea:focus{ outline:none; border-color:#ba68c8; background:#ffffff; }
+.edit-textarea{ resize:vertical; min-height:80px; }
+.btn-save, .btn-cancel{ padding:8px 18px; border:none; border-radius:8px; cursor:pointer; margin-left:10px; }
+.btn-save{ background:linear-gradient(90deg, #ba68c8, #9c27b0); color:#fff; }
+.btn-cancel{ background:#f3e5f5; color:#7b1fa2; }
+.close-modal{ width:24px; height:24px; border-radius:50%; background:#f3e5f5; color:#7b1fa2; border:none; cursor:pointer; font-size:16px; }
+
+/* 预约审核操作按钮横排 */
+#auditList button {
+    display: inline-block;          /* 横排关键 */
+    margin-right: 8px;              /* 按钮间距 */
+    margin-bottom: 0;               /* 去掉默认上下间距 */
+}
+
+/* 最后一个按钮不要右边距 */
+#auditList button:last-child {
+    margin-right: 0;
+}
+/* 按钮横排容器 */
+.btn-group-row{
+    display: flex;           /* 横排 */
+    gap: 8px;                /* 按钮间距 */
+    flex-wrap: nowrap;       /* 不换行 */
+}
+
+/* 已取消状态标签 */
+.status-tag.canceled {
+    background-color: #9575cd;   /* 同色系淡紫 */
+}
+
+/* 查看详情按钮统一紫色 */
+.btn-edit {
+    background: linear-gradient(90deg, #ba68c8, #9c27b0);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.btn-edit:hover {
+    background: linear-gradient(90deg, #9c27b0, #7b1fa2);
+}
+
+/* 查看详情按钮统一紫色（含已取消） */
+#auditList .btn-edit,
+#auditList .btn-group-row .btn-edit {
+    background: linear-gradient(90deg, #ba68c8, #9c27b0) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+#auditList .btn-edit:hover,
+#auditList .btn-group-row .btn-edit:hover {
+    background: linear-gradient(90deg, #9c27b0, #7b1fa2) !important;
+}
+
+/* 审核状态列加宽，操作列收窄 */
+#reserve-audit table th:nth-child(8),
+#reserve-audit table td:nth-child(8) {
+    width: 110px;          /* 审核状态：原来 ~80，现在 120，字不挤 */
+}
+#reserve-audit table th:nth-child(9),
+#reserve-audit table td:nth-child(9) {
+    width: 100px;           /* 操作：原来 ~140，现在 90，按钮仍横排 */
+}
+
+/* 预约审核-状态下拉框美化 */
+#auditStatusFilter {
+    padding: 8px 15px;
+    border: 2px solid #f3e5f5;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #7b1fa2;
+    background: linear-gradient(90deg, #faf6fc, #f3e5f5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+#auditStatusFilter:focus,
+#auditStatusFilter:hover {
+    border-color: #ba68c8;
+    background: linear-gradient(90deg, #f3e5f5, #e8d5e8);
+    box-shadow: 0 0 0 4px rgba(186, 104, 200, 0.15);
+}
+
+/* ===== 马卡龙紫下拉框 ===== */
+.macaron-select{
+    padding: 8px 15px;
+    border: 2px solid #f3e5f5;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #7b1fa2;
+    background: linear-gradient(90deg, #faf6fc, #f3e5f5);
+    cursor: pointer;
+    transition: all .3s ease;
+    outline: none;
+    min-width: 120px;
+}
+.macaron-select:hover,
+.macaron-select:focus{
+    border-color: #ba68c8;
+    background: linear-gradient(90deg, #f3e5f5, #e8d5e8);
+    box-shadow: 0 0 0 4px rgba(186, 104, 200, .15);
+}
+
+/* 马卡龙紫输入框/按钮同色 */
+.macaron-select,
+.macaron-btn{
+    padding: 8px 15px;
+    border: 2px solid #f3e5f5;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #7b1fa2;
+    background: linear-gradient(90deg, #faf6fc, #f3e5f5);
+    cursor: pointer;
+    transition: all .3s ease;
+    outline: none;
+    margin-left: 8px;
+}
+.macaron-select:hover,
+.macaron-select:focus,
+.macaron-btn:hover{
+    border-color: #ba68c8;
+    background: linear-gradient(90deg, #f3e5e8, #e8d5e8);
+    box-shadow: 0 0 0 4px rgba(186, 104, 200, .15);
+}
+
+.macaron-btn{
+    padding: 8px 15px;
+    border: 2px solid #f3e5f5;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #7b1fa2;
+    background: linear-gradient(90deg, #faf6fc, #f3e5f5);
+    cursor: pointer;
+    transition: all .3s ease;
+    margin-left: 8px;
+}
+.macaron-btn:hover{
+    border-color: #ba68c8;
+    background: linear-gradient(90deg, #f3e5f5, #e8d5e8);
+    box-shadow: 0 0 0 4px rgba(186, 104, 200, .15);
+}
+
+/* 新增自习室弹窗 - 同主题色系居中样式 */
+.reserve-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(156, 39, 176, 0.2); /* 同主题紫色半透明遮罩 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999; /* 确保在最上层 */
+}
+
+.reserve-modal .modal-content {
+    background: #fff;
+    border-radius: 8px;
+    width: 450px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3); /* 紫色阴影 */
+}
+
+.reserve-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0e6f5; /* 同主题浅紫色分隔线 */
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.reserve-modal .modal-header h2 {
+    color: #9c27b0; /* 同主题紫色标题 */
+    margin: 0;
+}
+
+.reserve-modal .close-modal {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    color: #9c27b0;
+    cursor: pointer;
+}
+
+.reserve-modal .form-group {
+    margin-bottom: 15px;
+}
+
+.reserve-modal .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #6a1b9a; /* 同主题深紫色标签 */
+}
+
+.reserve-modal .form-group input,
+.reserve-modal .form-group select,
+.reserve-modal .form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #f0e6f5;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.reserve-modal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.reserve-modal .modal-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.reserve-modal .cancel-btn {
+    background: #f0e6f5;
+    color: #9c27b0;
+}
+
+.reserve-modal .confirm-btn {
+    background: #ba68c8; /* 同主题浅紫色按钮 */
+    color: white;
+}

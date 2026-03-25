@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo15test11.mapper.StudyRoomMapper">
+    <select id="selectAllRooms" resultType="com.example.demo15test11.entity.StudyRoom">
+        <!-- 只查询前端需要的4个字段 -->
+        SELECT id, room_name, location, total_seats
+        FROM study_room
+        WHERE status = 1  <!-- 只显示正常开放的自习室 -->
+    </select>
+    <!-- 管理端：返回全部自习室 -->
+    <select id="selectAllRoomsAdmin" resultType="com.example.demo15test11.entity.StudyRoom">
+        SELECT id, room_name, location, total_seats, open_time, close_time, status, remark
+        FROM study_room
+        <!-- 不过滤状态 -->
+    </select>
+    <!-- 对应StudyRoomMapper的selectRoomWithRemainSeats方法 -->
+    <select id="selectRoomWithRemainSeats" resultType="com.example.demo15test11.entity.StudyRoom">
+        SELECT
+            sr.id,
+            sr.room_name,
+            sr.location,
+            sr.total_seats,
+            -- 可用座位数（seat.status=1）
+            (SELECT COUNT(*) FROM seat s WHERE s.room_id = sr.id AND s.status = 1) AS available_seats,
+            -- 已占用座位数（reserve_status=1/2且未过期）
+            (SELECT COUNT(DISTINCT s2.id)
+             FROM seat s2
+                      LEFT JOIN reservation r ON s2.id = r.seat_id
+             WHERE s2.room_id = sr.id
+               AND r.reserve_status IN (1,2)
+               AND r.reserve_date >= CURDATE()) AS occupied_seats
+        FROM study_room sr
+        WHERE sr.status = 1;
+    </select>
+    <!-- 管理员首页：4 个数字 -->
+    <select id="getDashBoard" resultType="com.example.demo15test11.vo.AdminDashVO">
+        SELECT
+                (SELECT COUNT(*) FROM sys_user WHERE STATUS=1)            AS totalUsers,
+                (SELECT COUNT(*) FROM reservation WHERE reserve_date = CURDATE()) AS todayReserves,
+                (SELECT COUNT(*) FROM study_room WHERE STATUS=1)          AS totalRooms,
+                (SELECT COUNT(*)
+                 FROM seat s
+                 WHERE s.status = 1
+                   AND NOT EXISTS (SELECT 1
+                                   FROM reservation r
+                                   WHERE r.seat_id = s.id
+                                     AND r.reserve_date = CURDATE()
+                                     AND r.reserve_status IN (1,2)))      AS remainSeats
+    </select>
+
+    <!-- 管理员首页：今日预约列表 -->
+    <!-- 今日预约列表 -->
+    <select id="getTodayReservations" resultType="com.example.demo15test11.vo.TodayReserveVO">
+        SELECT
+            r.id,
+            u.username,
+            sr.room_name    AS roomName,
+            s.seat_no       AS seatNo,
+            r.reserve_date  AS reserveDate,
+            r.start_time    AS startTime,
+            r.end_time      AS endTime,
+            r.audit_status  AS auditStatus
+        FROM reservation r
+                 JOIN sys_user u ON u.id = r.user_id
+                 JOIN study_room sr ON sr.id = r.room_id
+                 JOIN seat s ON s.id = r.seat_id
+        WHERE r.reserve_date = CURDATE()
+        ORDER BY r.start_time ASC
+    </select>
+    <!-- 单条查询 -->
+    <select id="selectById" parameterType="long" resultType="com.example.demo15test11.entity.StudyRoom">
+        SELECT * FROM study_room WHERE id = #{id}
+    </select>
+
+    <!-- 全字段更新 -->
+    <update id="updateById" parameterType="com.example.demo15test11.entity.StudyRoom">
+        UPDATE study_room
+        SET room_name   = #{roomName},
+            location    = #{location},
+            total_seats = #{totalSeats},
+            open_time   = #{openTime},
+            close_time  = #{closeTime},
+            status      = #{status},
+            remark      = #{remark},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 仅更新状态 -->
+    <update id="updateStatus">
+        UPDATE study_room
+        SET status = #{status}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+    <select id="searchRooms" resultType="com.example.demo15test11.entity.StudyRoom">
+        SELECT *
+        FROM study_room
+        <where>
+            <if test="kw != null and kw != ''">
+                (
+                room_name LIKE concat('%', #{kw}, '%')
+                OR location  LIKE concat('%', #{kw}, '%')
+                OR id = #{kw}
+                )
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
+    <!-- 新增自习室：对应 StudyRoomMapper.insert 方法 -->
+    <insert id="insert" parameterType="com.example.demo15test11.entity.StudyRoom">
+        INSERT INTO study_room (
+            room_name, location, total_seats,
+            open_time, close_time, status, remark,
+            create_time, update_time
+        ) VALUES (
+                     #{roomName}, #{location}, #{totalSeats},
+                     #{openTime}, #{closeTime}, #{status}, #{remark},
+                     NOW(), NOW()
+                 )
+    </insert>
+</mapper>
+

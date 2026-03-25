@@ -1,0 +1,34 @@
+/* 全局 reset + 公用变量 + 公用组件 */
+:root{
+    --primary:#9c27b0;
+    --primary-light:#ba68c8;
+    --primary-dark:#7b1fa2;
+    --radius:12px;
+    --shadow:0 4px 12px rgba(156,39,176,.1);
+    --border:#f0e6f5;
+}
+*{
+    margin:0;padding:0;box-sizing:border-box;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+body{
+    background:linear-gradient(120deg,#f3e5f5,#e8f4f8);
+    min-height:100vh;
+}
+/* 统一按钮 */
+.btn{
+    border:none;border-radius:var(--radius);
+    padding:10px 20px;cursor:pointer;
+    transition:.3s;
+}
+.btn-primary{
+    background:var(--primary);color:#fff;
+}
+.btn-primary:hover{background:var(--primary-dark);}
+/* 统一输入框 */
+.input{
+    width:100%;padding:10px 15px;
+    border:2px solid var(--border);border-radius:var(--radius);
+    outline:none;
+}
+.input:focus{border-color:var(--primary-light);}
